@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#88ddee,#b13c6d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:360px;
+    background:rgba(255,255,255,0.15);
+    border-radius:25px;
+    padding:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation:fadeIn 2s ease;
+}
+
+/* Heading */
+h1{
+    font-size:32px;
+    margin-bottom:10px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 5px #fff; }
+    to{ text-shadow:0 0 15px #fff; }
+}
+
+/* Image slider */
+.slider{
+    position:relative;
+    width:220px;
+    height:220px;
+    margin:20px auto;
+}
+
+.slider img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid white;
+    opacity:0;
+    animation:slide 20s infinite;
+}
+
+.slider img:nth-child(1){ animation-delay:0s; }
+.slider img:nth-child(2){ animation-delay:4s; }
+.slider img:nth-child(3){ animation-delay:8s; }
+.slider img:nth-child(4){ animation-delay:12s; }
+.slider img:nth-child(5){ animation-delay:16s; }
+
+@keyframes slide{
+    0%{opacity:0; transform:scale(0.8);}
+    10%{opacity:1; transform:scale(1);}
+    30%{opacity:1;}
+    40%{opacity:0; transform:scale(1.2);}
+    100%{opacity:0;}
+}
+
+/* Text */
+.message{
+    font-size:18px;
+    margin-top:10px;
+}
+
+.date{
+    font-size:16px;
+    margin-top:5px;
+    color:#ffe6ea;
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    color:#ffd1dc;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0); opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-100vh); opacity:0;}
+}
+
+/* Button */
+button{
+    margin-top:15px;
+    padding:10px 18px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#ff4b6e;
+    font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎉 Happy Birthday 🎉</h1>
+
+    <div class="slider">
+        <img src="img1.jpg">
+        <img src="img2.jpg">
+        <img src="img3.jpg">
+        <img src="img4.jpg">
+        <img src="img5.jpg">
+    </div>
+
+    <div class="message">
+        💖 From Vaibhavi 💖 <br>
+        To My Special 
+    </div>
+
+    <div class="date">
+        🎂 2 November 🎈
+    </div>
+
+   <button onclick="alert('Happy Birthday to someone very special 🎉\nYou mean more to me than words can say.\nI’m grateful for every moment we share.\nMay this year bring you everything your heart desires ✨\nForever grateful to have you in my life.\nAlways stay the way you are 💖')">
+    Click for Wish 🎁
+</button>
+
+
+<script>
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+</script>
+</body>
+</html>
